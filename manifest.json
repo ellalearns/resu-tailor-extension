@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Resu Tailor Extension",
+  "version": "0.0.2",
+  "permissions": ["storage", "scripting", "tabs", "activeTab"],
+  "host_permissions": [
+    "https://www.remotive.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://www.indeed.com/*",
+    "https://www.linkedin.com/jobs/*"
+    ],
+  "background": { "service_worker": "background.js" },
+  "action": { 
+    "default_title": "Apply",
+    "default_popup": "popup.html"
+    },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.remotive.com/*",
+        "https://www.linkedin.com/jobs/*",
+        "https://www.indeed.com/*"
+        ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
