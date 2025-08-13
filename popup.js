@@ -37,7 +37,7 @@ goBtn.addEventListener("click", async () => {
   const site = resolveSite(siteName);
 
   if (!site) {
-    alert("Unknown site. Try: Indeed, LinkedIn, or Glassdoor.");
+    alert("Unknown site. Try: Indeed, LinkedIn, or Remotive.");
     return;
   }
   if (!role) {
